@@ -1,0 +1,407 @@
+/* ==========================================================================
+   HelpDesk — глобальные стили (светлая тема)
+   Структура файла:
+   1) Переменные темы
+   2) Базовый reset и глобальные правила
+   3) Макет (layout)
+   4) Типографика
+   5) Компоненты: TopBar / Badge / Buttons
+   6) Формы
+   7) Таблицы
+   8) Статусы (pill)
+   9) Утилиты
+   10) Адаптив
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1) Переменные темы
+   ========================================================================== */
+   :root {
+    /* Основные цвета */
+    --bg: #f6f8ff;
+    --card: #ffffff;
+  
+    /* Текст */
+    --text: #0f172a;
+    --muted: #516078;
+  
+    /* Линии/границы */
+    --line: rgba(15, 23, 42, 0.10);
+  
+    /* Акценты */
+    --accent: #2563eb;
+    --danger: #dc2626;
+    --ok: #16a34a;
+  }
+  
+  
+  /* ==========================================================================
+     2) Reset + глобальные правила
+     ========================================================================== */
+  
+  /* Унифицированная модель коробки, чтобы padding не раздувал ширину */
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  
+  /* Высота документа + фикс "прыжка" ширины при появлении вертикального скролла */
+  html,
+  body {
+    height: 100%;
+  }
+  
+  /* Всегда оставляем место под вертикальный скролл (меньше визуальных скачков) */
+  html {
+    overflow-y: scroll;
+  }
+  
+  /* Root должен тянуться по высоте, чтобы фон вёл себя стабильно */
+  #root {
+    min-height: 100%;
+  }
+  
+  /* Глобальный фон + фиксы от "полос" градиента и горизонтального скролла */
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    color: var(--text);
+  
+    /* Фон: декоративные пятна + базовый цвет */
+    background:
+      radial-gradient(1200px 600px at 20% 10%, rgba(37, 99, 235, .10), transparent 60%),
+      radial-gradient(1000px 700px at 80% 30%, rgba(22, 163, 74, .08), transparent 60%),
+      var(--bg);
+  
+    /* Важно: запрет повторения и закрепление фона */
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+  
+    /* Важно: убираем случайный горизонтальный скролл (частая причина "полос") */
+    overflow-x: hidden;
+  }
+  
+  /* Базовые настройки интерактивных элементов */
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+  
+  
+  /* ==========================================================================
+     3) Макет (layout)
+     ========================================================================== */
+  
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px;
+  }
+  
+  /* Карточки/панели */
+  .card {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, .10);
+  }
+  
+  /* Flex-ряд и колонки (общие) */
+  .row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  
+  .col {
+    flex: 1 1 320px;
+  }
+  
+  /* Панель фильтров в списке заявок */
+  .filtersBar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto; /* поиск шире, кнопка по контенту */
+    gap: 14px;
+    align-items: end; /* выравнивание по низу */
+  }
+  
+  .filtersBar .filtersCol.btn {
+    display: flex;
+    justify-content: flex-end;
+    align-items: end;
+  }
+  
+  /* Панель создания пользователя */
+  .userCreateBar {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 0.8fr 0.9fr auto; /* кнопка по контенту */
+    gap: 14px;
+    align-items: end; /* выравнивание по низу */
+  }
+  
+  .userCreateBar .userCreateCol.btn {
+    display: flex;
+    justify-content: flex-end;
+    align-items: end;
+  }
+  
+  
+  /* ==========================================================================
+     4) Типографика
+     ========================================================================== */
+  
+  .h1 {
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 10px;
+  }
+  
+  .h2 {
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    color: var(--muted);
+  }
+  
+  .muted {
+    color: var(--muted);
+  }
+  
+  
+  /* ==========================================================================
+     5) Компоненты: TopBar / Badge / Buttons
+     ========================================================================== */
+  
+  /* Верхняя панель */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(8px);
+  }
+  
+  /* Плашка (badge) */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(15, 23, 42, .03);
+  }
+  
+  /* Кнопки */
+  .btn {
+    border: 1px solid var(--line);
+    background: rgba(15, 23, 42, .04);
+    color: var(--text);
+  
+    border-radius: 12px;
+    padding: 10px 12px;
+  
+    cursor: pointer;
+    transition: transform .06s ease, background .15s ease;
+  }
+  
+  .btn:hover {
+    background: rgba(15, 23, 42, .07);
+  }
+  
+  .btn:active {
+    transform: translateY(1px);
+  }
+  
+  .btn.primary {
+    border-color: rgba(37, 99, 235, .35);
+    background: rgba(37, 99, 235, .10);
+  }
+  
+  .btn.danger {
+    border-color: rgba(220, 38, 38, .35);
+    background: rgba(220, 38, 38, .08);
+  }
+  
+  
+  /* ==========================================================================
+     6) Формы
+     ========================================================================== */
+  
+  .field {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  
+  .label {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  
+  .input,
+  .select,
+  .textarea {
+    border: 1px solid var(--line);
+    background: rgba(15, 23, 42, .03);
+    color: var(--text);
+  
+    border-radius: 12px;
+    padding: 10px 12px;
+  
+    outline: none;
+  }
+  
+  /* Текстовые области */
+  .textarea {
+    min-height: 110px;
+    resize: vertical;
+  }
+  
+  
+  /* ==========================================================================
+     7) Таблицы
+     ========================================================================== */
+  
+  /* Обёртка таблицы: даёт горизонтальную прокрутку только таблице, а не всей странице */
+  .tableWrap {
+    overflow: auto;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+  }
+  
+  /* Важно: min-width нужен, чтобы таблица не "ломала" колонки */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 760px;
+  }
+  
+  th,
+  td {
+    padding: 12px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  
+  th {
+    text-align: left;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  
+  tr:hover td {
+    background: rgba(15, 23, 42, .02);
+  }
+  
+  
+  /* ==========================================================================
+     8) Статусы (pill)
+     ========================================================================== */
+  
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  
+    padding: 4px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+  
+    font-size: 12px;
+  }
+  
+  /* Цвета статусов (по смыслу) */
+  .pill.new {
+    border-color: rgba(37, 99, 235, .35);
+    background: rgba(37, 99, 235, .10);
+  }
+  
+  .pill.work {
+    border-color: rgba(234, 179, 8, .35);
+    background: rgba(234, 179, 8, .10);
+  }
+  
+  .pill.wait {
+    border-color: rgba(71, 85, 105, .28);
+    background: rgba(71, 85, 105, .08);
+  }
+  
+  .pill.closed {
+    border-color: rgba(22, 163, 74, .35);
+    background: rgba(22, 163, 74, .10);
+  }
+  
+  
+  /* ==========================================================================
+     9) Утилиты
+     ========================================================================== */
+  
+  /* Горизонтальный разделитель */
+  .hr {
+    height: 1px;
+    background: var(--line);
+    margin: 14px 0;
+  }
+  
+  /* Блок с разносом элементов по сторонам */
+  .split {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  
+  /* ==========================================================================
+     10) Адаптив
+     ========================================================================== */
+  
+  /* Для панели создания пользователя: 2 колонки + кнопка отдельной строкой */
+  @media (max-width: 1100px) {
+    .userCreateBar {
+      grid-template-columns: 1fr 1fr;
+    }
+  
+    .userCreateBar .userCreateCol.btn {
+      grid-column: 1 / -1;
+      justify-content: flex-end;
+    }
+  }
+  
+  /* Для фильтров: поиск и кнопка на всю ширину, чтобы не “проваливались” */
+  @media (max-width: 900px) {
+    .filtersBar {
+      grid-template-columns: 1fr 1fr;
+    }
+  
+    .filtersBar .filtersCol.search {
+      grid-column: 1 / -1;
+    }
+  
+    .filtersBar .filtersCol.btn {
+      grid-column: 1 / -1;
+      justify-content: flex-end;
+    }
+  }
